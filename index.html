@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes, viewport-fit=cover">
+  <title>古墓丽影：亚特兰蒂斯之谜 | 深海冒险即将开启</title>
+  <!-- 引入优雅的衬线字体，模仿古墓丽影经典风格；若加载慢可删除此行 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Cinzel', 'Georgia', 'Times New Roman', serif;
+      background: #020c18;
+      color: #e6e9f0;
+      overflow-x: hidden;
+      line-height: 1.5;
+      min-height: 100vh;
+      position: relative;
+    }
+
+    /* 深邃海底动态背景 */
+    .ocean-bg {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(ellipse at 30% 20%, #0a2540 0%, #020c18 60%, #010510 100%);
+      z-index: -2;
+    }
+
+    /* 光线扫过效果 */
+    .light-rays {
+      position: fixed;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: conic-gradient(from 180deg at 50% 70%, rgba(10, 180, 220, 0.08) 0deg, transparent 40deg, rgba(100, 200, 255, 0.03) 80deg, transparent 120deg, rgba(10, 180, 220, 0.05) 200deg, transparent 240deg);
+      animation: rotateRays 35s linear infinite;
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    @keyframes rotateRays {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    /* 动态气泡 */
+    .bubbles {
+      position: fixed;
+      bottom: -100px;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .bubble {
+      position: absolute;
+      bottom: -40px;
+      background: rgba(255, 255, 255, 0.06);
+      border-radius: 50%;
+      box-shadow: 0 0 15px rgba(0, 200, 255, 0.2), inset 0 0 10px rgba(255, 255, 255, 0.1);
+      animation: rise linear infinite;
+    }
+
+    @keyframes rise {
+      0% {
+        transform: translateY(0) scale(0.8);
+        opacity: 0.6;
+      }
+      20% {
+        opacity: 0.9;
+      }
+      100% {
+        transform: translateY(-110vh) scale(1.2);
+        opacity: 0;
+      }
+    }
+
+    /* 主内容容器，玻璃质感 */
+    .container {
+      position: relative;
+      z-index: 5;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem;
+      backdrop-filter: blur(2px);
+    }
+
+    /* 导航 */
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 0;
+      border-bottom: 1px solid rgba(0, 180, 216, 0.25);
+      margin-bottom: 3rem;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      font-size: 1.6rem;
+      font-weight: 700;
+      letter-spacing: 3px;
+      background: linear-gradient(180deg, #f0e6c5 0%, #c9a86c 80%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      filter: drop-shadow(0 0 10px #0077be);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      font-size: 0.9rem;
+      letter-spacing: 1px;
+    }
+
+    .nav-links a {
+      color: #bcd4e6;
+      text-decoration: none;
+      transition: color 0.3s, text-shadow 0.3s;
+      font-weight: 500;
+    }
+
+    .nav-links a:hover {
+      color: #f0e6c5;
+      text-shadow: 0 0 8px #0077be;
+    }
+
+    /* 英雄区域 */
+    .hero {
+      text-align: center;
+      margin: 3rem 0 5rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.8rem, 8vw, 5.5rem);
+      font-weight: 700;
+      letter-spacing: 5px;
+      text-transform: uppercase;
+      background: linear-gradient(180deg, #ffffff 0%, #a5d8ff 40%, #7bb3d9 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      filter: drop-shadow(0 0 25px #0a7abf);
+      margin-bottom: 0.5rem;
+    }
+
+    .subtitle {
+      font-size: 1.4rem;
+      color: #c0d9f0;
+      text-shadow: 0 0 15px #004466;
+      margin-bottom: 2rem;
+      font-style: italic;
+      letter-spacing: 2px;
+    }
+
+    .cta-button {
+      display: inline-block;
+      background: linear-gradient(135deg, #b8860b, #f0e68c, #b8860b);
+      color: #0a121f;
+      font-weight: bold;
+      padding: 1rem 2.5rem;
+      font-size: 1.3rem;
+      letter-spacing: 2px;
+      text-decoration: none;
+      border-radius: 4px;
+      box-shadow: 0 0 25px rgba(0, 160, 255, 0.6), 0 8px 20px rgba(0,0,0,0.6);
+      transition: transform 0.2s, box-shadow 0.2s;
+      text-transform: uppercase;
+      border: 1px solid #d4af37;
+    }
+
+    .cta-button:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 0 35px #0af, 0 12px 28px black;
+    }
+
+    /* 特性卡片 */
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 2rem;
+      margin: 4rem 0;
+    }
+
+    .card {
+      background: rgba(8, 30, 50, 0.55);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(0, 200, 255, 0.2);
+      border-radius: 16px;
+      padding: 2rem 1.5rem;
+      text-align: center;
+      transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+      border-color: #f0e68c;
+      box-shadow: 0 15px 30px rgba(0,150,220,0.3);
+    }
+
+    .card-icon {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+      filter: drop-shadow(0 0 10px #4db8ff);
+    }
+
+    .card h3 {
+      font-size: 1.5rem;
+      margin: 0.5rem 0;
+      color: #f7e8c4;
+    }
+
+    .card p {
+      color: #b0c7dd;
+      font-family: 'Segoe UI', Roboto, sans-serif;
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+
+    /* 预告片区域 */
+    .trailer {
+      margin: 5rem 0;
+      text-align: center;
+    }
+
+    .trailer h2 {
+      font-size: 2rem;
+      letter-spacing: 3px;
+      color: #e6d9b8;
+      margin-bottom: 1.5rem;
+    }
+
+    .video-placeholder {
+      max-width: 800px;
+      margin: 0 auto;
+      background: #03111f;
+      border: 2px solid #2c5f7e;
+      border-radius: 12px;
+      overflow: hidden;
+      position: relative;
+      box-shadow: 0 0 35px rgba(0,140,200,0.4);
+      cursor: pointer;
+      transition: box-shadow 0.3s;
+    }
+
+    .video-placeholder:hover {
+      box-shadow: 0 0 55px rgba(0,180,255,0.7);
+    }
+
+    .video-placeholder img {
+      width: 100%;
+      display: block;
+      opacity: 0.8;
+      transition: opacity 0.3s;
+    }
+
+    .play-btn {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 4rem;
+      color: white;
+      text-shadow: 0 0 25px black;
+      background: rgba(0,0,0,0.5);
+      width: 90px;
+      height: 90px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      backdrop-filter: blur(6px);
+      transition: 0.2s;
+    }
+
+    .video-placeholder:hover .play-btn {
+      background: rgba(212, 175, 55, 0.8);
+      color: black;
+    }
+
+    /* 订阅区域 */
+    .subscribe {
+      background: rgba(1, 20, 35, 0.7);
+      backdrop-filter: blur(15px);
+      border: 1px solid #2f6690;
+      border-radius: 20px;
+      padding: 3rem 2rem;
+      text-align: center;
+      margin: 3rem 0;
+    }
+
+    .subscribe h3 {
+      font-size: 1.8rem;
+      color: #f5e7c6;
+      margin-bottom: 1rem;
+    }
+
+    .subscribe p {
+      color: #9dbcd6;
+      margin-bottom: 2rem;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    .subscribe-form {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.8rem;
+    }
+
+    .subscribe-form input {
+      padding: 0.9rem 1.2rem;
+      border-radius: 30px;
+      border: 1px solid #3a6d8c;
+      background: #051a28;
+      color: white;
+      font-size: 1rem;
+      width: 280px;
+      max-width: 80vw;
+      outline: none;
+      font-family: inherit;
+    }
+
+    .subscribe-form input::placeholder {
+      color: #6c8fa8;
+    }
+
+    .subscribe-form button {
+      background: #b49450;
+      border: none;
+      border-radius: 30px;
+      padding: 0.9rem 2rem;
+      font-weight: bold;
+      letter-spacing: 1px;
+      color: #0a121f;
+      cursor: pointer;
+      transition: background 0.3s, box-shadow 0.3s;
+      text-transform: uppercase;
+    }
+
+    .subscribe-form button:hover {
+      background: #e5c87b;
+      box-shadow: 0 0 20px #b49450;
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem 0;
+      border-top: 1px solid #1e405b;
+      color: #5c7f9b;
+      font-size: 0.8rem;
+      margin-top: 2rem;
+      font-family: sans-serif;
+    }
+
+    /* 响应式调整 */
+    @media (max-width: 600px) {
+      .nav-links {
+        gap: 1rem;
+        font-size: 0.8rem;
+      }
+      .hero h1 {
+        letter-spacing: 3px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- 动态海底背景元素 -->
+  <div class="ocean-bg"></div>
+  <div class="light-rays"></div>
+  <div class="bubbles" id="bubblesContainer"></div>
+
+  <div class="container">
+    <!-- 导航栏 -->
+    <nav>
+      <div class="logo">TOMB RAIDER</div>
+      <div class="nav-links">
+        <a href="#">首页</a>
+        <a href="#">亚特兰蒂斯</a>
+        <a href="#">媒体</a>
+        <a href="#">预购</a>
+      </div>
+    </nav>
+
+    <!-- 核心广告语 -->
+    <section class="hero">
+      <h1>ATLANTIS RISING</h1>
+      <p class="subtitle">劳拉·克劳馥 深入深海遗迹 揭开失落文明</p>
+      <a href="#" class="cta-button">⚓ 立即探索</a>
+    </section>
+
+    <!-- 游戏特色 -->
+    <section class="features">
+      <div class="card">
+        <div class="card-icon">🌊</div>
+        <h3>水下遗迹</h3>
+        <p>探索宏伟的亚特兰蒂斯宫殿，在动态水流的掩映下解开古老机关。</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">⚔️</div>
+        <h3>生存挑战</h3>
+        <p>管理氧气、对抗深海生物，在绝望的环境中寻找一线生机。</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🔱</div>
+        <h3>三叉戟之谜</h3>
+        <p>收集传说中的神器，解锁隐藏区域，直面波塞冬的试炼。</p>
+      </div>
+    </section>
+
+    <!-- 预告片模拟 -->
+    <section class="trailer">
+      <h2>🎬 官方预告片</h2>
+      <div class="video-placeholder" onclick="alert('预告片即将发布，敬请期待！')">
+        <!-- 使用一张唯美的海底遗迹占位图，来源Unsplash，可商用 -->
+        <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=800&h=450&fit=crop&crop=edges" alt="深海遗迹预告片封面" loading="lazy">
+        <div class="play-btn">▶</div>
+      </div>
+    </section>
+
+    <!-- 邮件订阅/预购提醒 -->
+    <section class="subscribe">
+      <h3>🏛️ 加入古墓探险</h3>
+      <p>抢先获取游戏发售日期、独家幕后内容与预购特典。</p>
+      <div class="subscribe-form">
+        <input type="email" placeholder="输入你的邮箱地址" aria-label="邮箱">
+        <button onclick="alert('感谢订阅！深海秘密很快送达。')">订阅更新</button>
+      </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer>
+      <p>© 2025 古墓丽影：亚特兰蒂斯之谜 粉丝概念站 | 非官方广告页面 | 仅供展示</p>
+    </footer>
+  </div>
+
+  <!-- 动态气泡脚本 -->
+  <script>
+    (function() {
+      const container = document.getElementById('bubblesContainer');
+      const bubbleCount = 22;
+
+      function createBubble() {
+        const bubble = document.createElement('div');
+        bubble.className = 'bubble';
+        const size = Math.floor(Math.random() * 40 + 15); // 15px - 55px
+        bubble.style.width = size + 'px';
+        bubble.style.height = size + 'px';
+        bubble.style.left = Math.random() * 100 + '%';
+        bubble.style.animationDuration = Math.random() * 14 + 8 + 's'; // 8s - 22s
+        bubble.style.animationDelay = Math.random() * 5 + 's';
+        container.appendChild(bubble);
+
+        // 动画结束后移除并重新创建，保持气泡不断
+        bubble.addEventListener('animationend', () => {
+          if (bubble && bubble.parentNode) {
+            bubble.remove();
+            createBubble();
+          }
+        });
+      }
+
+      for (let i = 0; i < bubbleCount; i++) {
+        createBubble();
+      }
+    })();
+  </script>
+</body>
+</html>
