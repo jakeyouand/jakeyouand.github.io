@@ -1,484 +1,583 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes, viewport-fit=cover">
-  <title>古墓丽影：亚特兰蒂斯之谜 | 深海冒险即将开启</title>
-  <!-- 引入优雅的衬线字体，模仿古墓丽影经典风格；若加载慢可删除此行 -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&display=swap" rel="stylesheet">
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>塞尔达传说：旷野之息 | 大师攻略手册</title>
+    <!-- Google Font & Font Awesome -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&family=Cinzel:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
 
-    body {
-      font-family: 'Cinzel', 'Georgia', 'Times New Roman', serif;
-      background: #020c18;
-      color: #e6e9f0;
-      overflow-x: hidden;
-      line-height: 1.5;
-      min-height: 100vh;
-      position: relative;
-    }
+        body {
+            background: #0f1a1b;
+            background-image: radial-gradient(circle at 10% 20%, rgba(30, 50, 35, 0.6) 0%, #091113 100%);
+            font-family: 'Inter', sans-serif;
+            color: #f0ede8;
+            line-height: 1.5;
+            scroll-behavior: smooth;
+        }
 
-    /* 深邃海底动态背景 */
-    .ocean-bg {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      background: radial-gradient(ellipse at 30% 20%, #0a2540 0%, #020c18 60%, #010510 100%);
-      z-index: -2;
-    }
+        /* 装饰性三角力量背景 */
+        body::before {
+            content: "▲";
+            font-size: 280px;
+            font-family: monospace;
+            position: fixed;
+            bottom: -80px;
+            right: -60px;
+            opacity: 0.03;
+            pointer-events: none;
+            color: #c9ac6c;
+            transform: rotate(15deg);
+            z-index: 0;
+        }
 
-    /* 光线扫过效果 */
-    .light-rays {
-      position: fixed;
-      top: -50%;
-      left: -50%;
-      width: 200%;
-      height: 200%;
-      background: conic-gradient(from 180deg at 50% 70%, rgba(10, 180, 220, 0.08) 0deg, transparent 40deg, rgba(100, 200, 255, 0.03) 80deg, transparent 120deg, rgba(10, 180, 220, 0.05) 200deg, transparent 240deg);
-      animation: rotateRays 35s linear infinite;
-      z-index: -1;
-      pointer-events: none;
-    }
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem 4rem;
+            position: relative;
+            z-index: 2;
+        }
 
-    @keyframes rotateRays {
-      from { transform: rotate(0deg); }
-      to { transform: rotate(360deg); }
-    }
+        /* 头部样式 */
+        .hero {
+            text-align: center;
+            margin-bottom: 3rem;
+            border-bottom: 2px solid rgba(201, 172, 108, 0.3);
+            padding-bottom: 1.8rem;
+        }
+        .hero h1 {
+            font-family: 'Cinzel', serif;
+            font-size: 2.6rem;
+            letter-spacing: 2px;
+            background: linear-gradient(135deg, #f3d382 0%, #c9ac6c 80%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 2px 5px rgba(0,0,0,0.3);
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .hero h1 i {
+            font-size: 2.2rem;
+            color: #c9ac6c;
+            background: none;
+            -webkit-background-clip: unset;
+            text-shadow: 0 0 5px #b97f2e;
+        }
+        .hero p {
+            margin-top: 0.8rem;
+            color: #b9c6b5;
+            font-weight: 400;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
 
-    /* 动态气泡 */
-    .bubbles {
-      position: fixed;
-      bottom: -100px;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      z-index: 0;
-      pointer-events: none;
-    }
+        /* 过滤栏 */
+        .filter-bar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            background: rgba(10, 20, 18, 0.7);
+            backdrop-filter: blur(8px);
+            padding: 1rem 1.5rem;
+            border-radius: 48px;
+            border: 1px solid rgba(201, 172, 108, 0.4);
+        }
+        .categories {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+        }
+        .cat-btn {
+            background: rgba(20, 35, 30, 0.8);
+            border: 1px solid #5e7c5b;
+            color: #e2e6da;
+            padding: 0.4rem 1.2rem;
+            border-radius: 40px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: 0.2s;
+            font-size: 0.9rem;
+        }
+        .cat-btn.active, .cat-btn:hover {
+            background: #c9ac6c;
+            border-color: #f5e2b0;
+            color: #1e2a1f;
+            box-shadow: 0 0 8px rgba(201,172,108,0.5);
+        }
+        .search-box {
+            display: flex;
+            align-items: center;
+            background: rgba(0,0,0,0.5);
+            border-radius: 60px;
+            padding: 0.2rem 0.8rem;
+            border: 1px solid #5e7c5b;
+        }
+        .search-box i {
+            color: #c9ac6c;
+            margin-right: 8px;
+        }
+        #searchInput {
+            background: transparent;
+            border: none;
+            padding: 0.5rem 0.2rem;
+            color: #f5f0e0;
+            font-size: 0.9rem;
+            outline: none;
+            width: 180px;
+        }
+        #searchInput::placeholder {
+            color: #a5b79b;
+        }
 
-    .bubble {
-      position: absolute;
-      bottom: -40px;
-      background: rgba(255, 255, 255, 0.06);
-      border-radius: 50%;
-      box-shadow: 0 0 15px rgba(0, 200, 255, 0.2), inset 0 0 10px rgba(255, 255, 255, 0.1);
-      animation: rise linear infinite;
-    }
+        /* 攻略卡片网格 */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+            gap: 1.8rem;
+            margin-top: 1rem;
+        }
+        .guide-card {
+            background: rgba(20, 30, 28, 0.75);
+            backdrop-filter: blur(4px);
+            border-radius: 28px;
+            border: 1px solid rgba(201, 172, 108, 0.4);
+            transition: transform 0.25s ease, box-shadow 0.3s;
+            cursor: pointer;
+            overflow: hidden;
+            box-shadow: 0 10px 20px -5px rgba(0,0,0,0.5);
+        }
+        .guide-card:hover {
+            transform: translateY(-6px);
+            border-color: #c9ac6c;
+            box-shadow: 0 20px 30px -10px rgba(0,0,0,0.6);
+            background: rgba(30, 45, 40, 0.85);
+        }
+        .card-img {
+            height: 140px;
+            background: linear-gradient(135deg, #2c4238, #17251f);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3.5rem;
+            color: #e7c582;
+            border-bottom: 1px solid rgba(201,172,108,0.5);
+        }
+        .card-content {
+            padding: 1.3rem 1.2rem 1.5rem;
+        }
+        .card-category {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            background: #c9ac6c30;
+            display: inline-block;
+            padding: 0.2rem 0.7rem;
+            border-radius: 20px;
+            color: #f3d98c;
+            margin-bottom: 0.7rem;
+            font-weight: 600;
+        }
+        .guide-card h3 {
+            font-size: 1.45rem;
+            font-weight: 600;
+            margin-bottom: 0.6rem;
+            font-family: 'Cinzel', serif;
+            letter-spacing: 0.5px;
+        }
+        .guide-card p {
+            color: #cddbc4;
+            font-size: 0.9rem;
+            line-height: 1.4;
+            margin-bottom: 1rem;
+        }
+        .read-more {
+            color: #f3cf7a;
+            font-size: 0.85rem;
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: 0.2s;
+        }
+        .guide-card:hover .read-more {
+            gap: 10px;
+            color: #ffe3a3;
+        }
 
-    @keyframes rise {
-      0% {
-        transform: translateY(0) scale(0.8);
-        opacity: 0.6;
-      }
-      20% {
-        opacity: 0.9;
-      }
-      100% {
-        transform: translateY(-110vh) scale(1.2);
-        opacity: 0;
-      }
-    }
-
-    /* 主内容容器，玻璃质感 */
-    .container {
-      position: relative;
-      z-index: 5;
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 2rem 1.5rem;
-      backdrop-filter: blur(2px);
-    }
-
-    /* 导航 */
-    nav {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 1rem 0;
-      border-bottom: 1px solid rgba(0, 180, 216, 0.25);
-      margin-bottom: 3rem;
-      flex-wrap: wrap;
-    }
-
-    .logo {
-      font-size: 1.6rem;
-      font-weight: 700;
-      letter-spacing: 3px;
-      background: linear-gradient(180deg, #f0e6c5 0%, #c9a86c 80%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-      filter: drop-shadow(0 0 10px #0077be);
-    }
-
-    .nav-links {
-      display: flex;
-      gap: 2rem;
-      font-size: 0.9rem;
-      letter-spacing: 1px;
-    }
-
-    .nav-links a {
-      color: #bcd4e6;
-      text-decoration: none;
-      transition: color 0.3s, text-shadow 0.3s;
-      font-weight: 500;
-    }
-
-    .nav-links a:hover {
-      color: #f0e6c5;
-      text-shadow: 0 0 8px #0077be;
-    }
-
-    /* 英雄区域 */
-    .hero {
-      text-align: center;
-      margin: 3rem 0 5rem;
-    }
-
-    .hero h1 {
-      font-size: clamp(2.8rem, 8vw, 5.5rem);
-      font-weight: 700;
-      letter-spacing: 5px;
-      text-transform: uppercase;
-      background: linear-gradient(180deg, #ffffff 0%, #a5d8ff 40%, #7bb3d9 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-      filter: drop-shadow(0 0 25px #0a7abf);
-      margin-bottom: 0.5rem;
-    }
-
-    .subtitle {
-      font-size: 1.4rem;
-      color: #c0d9f0;
-      text-shadow: 0 0 15px #004466;
-      margin-bottom: 2rem;
-      font-style: italic;
-      letter-spacing: 2px;
-    }
-
-    .cta-button {
-      display: inline-block;
-      background: linear-gradient(135deg, #b8860b, #f0e68c, #b8860b);
-      color: #0a121f;
-      font-weight: bold;
-      padding: 1rem 2.5rem;
-      font-size: 1.3rem;
-      letter-spacing: 2px;
-      text-decoration: none;
-      border-radius: 4px;
-      box-shadow: 0 0 25px rgba(0, 160, 255, 0.6), 0 8px 20px rgba(0,0,0,0.6);
-      transition: transform 0.2s, box-shadow 0.2s;
-      text-transform: uppercase;
-      border: 1px solid #d4af37;
-    }
-
-    .cta-button:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 0 35px #0af, 0 12px 28px black;
-    }
-
-    /* 特性卡片 */
-    .features {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 2rem;
-      margin: 4rem 0;
-    }
-
-    .card {
-      background: rgba(8, 30, 50, 0.55);
-      backdrop-filter: blur(10px);
-      border: 1px solid rgba(0, 200, 255, 0.2);
-      border-radius: 16px;
-      padding: 2rem 1.5rem;
-      text-align: center;
-      transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
-    }
-
-    .card:hover {
-      transform: translateY(-8px);
-      border-color: #f0e68c;
-      box-shadow: 0 15px 30px rgba(0,150,220,0.3);
-    }
-
-    .card-icon {
-      font-size: 3rem;
-      margin-bottom: 1rem;
-      filter: drop-shadow(0 0 10px #4db8ff);
-    }
-
-    .card h3 {
-      font-size: 1.5rem;
-      margin: 0.5rem 0;
-      color: #f7e8c4;
-    }
-
-    .card p {
-      color: #b0c7dd;
-      font-family: 'Segoe UI', Roboto, sans-serif;
-      font-size: 0.95rem;
-      line-height: 1.6;
-    }
-
-    /* 预告片区域 */
-    .trailer {
-      margin: 5rem 0;
-      text-align: center;
-    }
-
-    .trailer h2 {
-      font-size: 2rem;
-      letter-spacing: 3px;
-      color: #e6d9b8;
-      margin-bottom: 1.5rem;
-    }
-
-    .video-placeholder {
-      max-width: 800px;
-      margin: 0 auto;
-      background: #03111f;
-      border: 2px solid #2c5f7e;
-      border-radius: 12px;
-      overflow: hidden;
-      position: relative;
-      box-shadow: 0 0 35px rgba(0,140,200,0.4);
-      cursor: pointer;
-      transition: box-shadow 0.3s;
-    }
-
-    .video-placeholder:hover {
-      box-shadow: 0 0 55px rgba(0,180,255,0.7);
-    }
-
-    .video-placeholder img {
-      width: 100%;
-      display: block;
-      opacity: 0.8;
-      transition: opacity 0.3s;
-    }
-
-    .play-btn {
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      font-size: 4rem;
-      color: white;
-      text-shadow: 0 0 25px black;
-      background: rgba(0,0,0,0.5);
-      width: 90px;
-      height: 90px;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      backdrop-filter: blur(6px);
-      transition: 0.2s;
-    }
-
-    .video-placeholder:hover .play-btn {
-      background: rgba(212, 175, 55, 0.8);
-      color: black;
-    }
-
-    /* 订阅区域 */
-    .subscribe {
-      background: rgba(1, 20, 35, 0.7);
-      backdrop-filter: blur(15px);
-      border: 1px solid #2f6690;
-      border-radius: 20px;
-      padding: 3rem 2rem;
-      text-align: center;
-      margin: 3rem 0;
-    }
-
-    .subscribe h3 {
-      font-size: 1.8rem;
-      color: #f5e7c6;
-      margin-bottom: 1rem;
-    }
-
-    .subscribe p {
-      color: #9dbcd6;
-      margin-bottom: 2rem;
-      font-family: 'Segoe UI', sans-serif;
-    }
-
-    .subscribe-form {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 0.8rem;
-    }
-
-    .subscribe-form input {
-      padding: 0.9rem 1.2rem;
-      border-radius: 30px;
-      border: 1px solid #3a6d8c;
-      background: #051a28;
-      color: white;
-      font-size: 1rem;
-      width: 280px;
-      max-width: 80vw;
-      outline: none;
-      font-family: inherit;
-    }
-
-    .subscribe-form input::placeholder {
-      color: #6c8fa8;
-    }
-
-    .subscribe-form button {
-      background: #b49450;
-      border: none;
-      border-radius: 30px;
-      padding: 0.9rem 2rem;
-      font-weight: bold;
-      letter-spacing: 1px;
-      color: #0a121f;
-      cursor: pointer;
-      transition: background 0.3s, box-shadow 0.3s;
-      text-transform: uppercase;
-    }
-
-    .subscribe-form button:hover {
-      background: #e5c87b;
-      box-shadow: 0 0 20px #b49450;
-    }
-
-    footer {
-      text-align: center;
-      padding: 2rem 0;
-      border-top: 1px solid #1e405b;
-      color: #5c7f9b;
-      font-size: 0.8rem;
-      margin-top: 2rem;
-      font-family: sans-serif;
-    }
-
-    /* 响应式调整 */
-    @media (max-width: 600px) {
-      .nav-links {
-        gap: 1rem;
-        font-size: 0.8rem;
-      }
-      .hero h1 {
-        letter-spacing: 3px;
-      }
-    }
-  </style>
+        /* 模态框样式 */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background-color: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 0.2s;
+        }
+        .modal.active {
+            display: flex;
+        }
+        .modal-content {
+            background: #1e2a24;
+            background: linear-gradient(145deg, #25332c, #17211c);
+            max-width: 700px;
+            width: 90%;
+            max-height: 85vh;
+            border-radius: 2rem;
+            border: 1px solid #c9ac6c;
+            box-shadow: 0 25px 40px rgba(0,0,0,0.6);
+            overflow-y: auto;
+            position: relative;
+            animation: fadeUp 0.3s ease;
+        }
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(20px);}
+            to { opacity: 1; transform: translateY(0);}
+        }
+        .modal-header {
+            padding: 1.2rem 1.8rem;
+            border-bottom: 1px solid #4f6a55;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #1b2822;
+            border-radius: 2rem 2rem 0 0;
+        }
+        .modal-header h2 {
+            font-family: 'Cinzel', serif;
+            font-size: 1.6rem;
+            color: #f5de9c;
+            margin: 0;
+        }
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 1.8rem;
+            cursor: pointer;
+            color: #e0c588;
+            transition: 0.2s;
+        }
+        .close-modal:hover {
+            color: #ffd966;
+            transform: scale(1.1);
+        }
+        .modal-body {
+            padding: 1.6rem 2rem 2rem;
+            color: #e9f0e2;
+            line-height: 1.55;
+        }
+        .modal-body h3 {
+            color: #f3cf7a;
+            margin: 1rem 0 0.4rem;
+            font-size: 1.25rem;
+        }
+        .modal-body p, .modal-body li {
+            font-size: 0.98rem;
+        }
+        .modal-body ul {
+            margin: 0.5rem 0 0.8rem 1.2rem;
+        }
+        .modal-body li {
+            margin: 5px 0;
+        }
+        .badge-cat {
+            background: #c9ac6c30;
+            display: inline-block;
+            padding: 0.2rem 0.9rem;
+            border-radius: 30px;
+            font-size: 0.7rem;
+            margin-bottom: 0.8rem;
+        }
+        footer {
+            text-align: center;
+            margin-top: 3.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid #3d5448;
+            font-size: 0.8rem;
+            color: #8ba288;
+        }
+        @media (max-width: 650px) {
+            .container { padding: 1rem 1rem 2rem; }
+            .hero h1 { font-size: 1.9rem; }
+            .filter-bar { flex-direction: column; align-items: stretch; border-radius: 30px; }
+            .search-box { justify-content: space-between; width: 100%; }
+            #searchInput { width: auto; flex: 1; }
+            .modal-header h2 { font-size: 1.3rem; }
+        }
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #252f29;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #c9ac6c;
+            border-radius: 10px;
+        }
+    </style>
 </head>
 <body>
-  <!-- 动态海底背景元素 -->
-  <div class="ocean-bg"></div>
-  <div class="light-rays"></div>
-  <div class="bubbles" id="bubblesContainer"></div>
+<div class="container">
+    <div class="hero">
+        <h1><i class="fas fa-trident"></i> 海拉鲁攻略集 <i class="fas fa-map-marked-alt"></i></h1>
+        <p>勇者之路 · 大师之书 | 点击任意卡片，解锁详细秘籍。每个攻略都有专属直达链接，分享收藏无障碍。</p>
+    </div>
 
-  <div class="container">
-    <!-- 导航栏 -->
-    <nav>
-      <div class="logo">TOMB RAIDER</div>
-      <div class="nav-links">
-        <a href="#">首页</a>
-        <a href="#">亚特兰蒂斯</a>
-        <a href="#">媒体</a>
-        <a href="#">预购</a>
-      </div>
-    </nav>
+    <div class="filter-bar">
+        <div class="categories" id="categoryFilter">
+            <!-- 动态js生成分类按钮，但先写静态JS控制 -->
+        </div>
+        <div class="search-box">
+            <i class="fas fa-search"></i>
+            <input type="text" id="searchInput" placeholder="搜索攻略标题或内容...">
+        </div>
+    </div>
 
-    <!-- 核心广告语 -->
-    <section class="hero">
-      <h1>ATLANTIS RISING</h1>
-      <p class="subtitle">劳拉·克劳馥 深入深海遗迹 揭开失落文明</p>
-      <a href="#" class="cta-button">⚓ 立即探索</a>
-    </section>
-
-    <!-- 游戏特色 -->
-    <section class="features">
-      <div class="card">
-        <div class="card-icon">🌊</div>
-        <h3>水下遗迹</h3>
-        <p>探索宏伟的亚特兰蒂斯宫殿，在动态水流的掩映下解开古老机关。</p>
-      </div>
-      <div class="card">
-        <div class="card-icon">⚔️</div>
-        <h3>生存挑战</h3>
-        <p>管理氧气、对抗深海生物，在绝望的环境中寻找一线生机。</p>
-      </div>
-      <div class="card">
-        <div class="card-icon">🔱</div>
-        <h3>三叉戟之谜</h3>
-        <p>收集传说中的神器，解锁隐藏区域，直面波塞冬的试炼。</p>
-      </div>
-    </section>
-
-    <!-- 预告片模拟 -->
-    <section class="trailer">
-      <h2>🎬 官方预告片</h2>
-      <div class="video-placeholder" onclick="alert('预告片即将发布，敬请期待！')">
-        <!-- 使用一张唯美的海底遗迹占位图，来源Unsplash，可商用 -->
-        <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=800&h=450&fit=crop&crop=edges" alt="深海遗迹预告片封面" loading="lazy">
-        <div class="play-btn">▶</div>
-      </div>
-    </section>
-
-    <!-- 邮件订阅/预购提醒 -->
-    <section class="subscribe">
-      <h3>🏛️ 加入古墓探险</h3>
-      <p>抢先获取游戏发售日期、独家幕后内容与预购特典。</p>
-      <div class="subscribe-form">
-        <input type="email" placeholder="输入你的邮箱地址" aria-label="邮箱">
-        <button onclick="alert('感谢订阅！深海秘密很快送达。')">订阅更新</button>
-      </div>
-    </section>
-
-    <!-- 页脚 -->
+    <div class="cards-grid" id="cardsGrid">
+        <!-- 卡片由JS动态渲染 -->
+        <div class="loading-placeholder" style="text-align:center; padding:3rem;">加载神圣之力...</div>
+    </div>
     <footer>
-      <p>© 2025 古墓丽影：亚特兰蒂斯之谜 粉丝概念站 | 非官方广告页面 | 仅供展示</p>
+        <i class="fas fa-shield-alt"></i> 塞尔达传说·旷野之息 大师攻略 | 每个接口独立Hash直达 · 全攻略开放阅览
     </footer>
-  </div>
+</div>
 
-  <!-- 动态气泡脚本 -->
-  <script>
-    (function() {
-      const container = document.getElementById('bubblesContainer');
-      const bubbleCount = 22;
+<!-- 模态框结构 -->
+<div id="guideModal" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h2 id="modalTitle"></h2>
+            <button class="close-modal" id="closeModalBtn">&times;</button>
+        </div>
+        <div class="modal-body" id="modalBody">
+            <!-- 动态攻略详情 -->
+        </div>
+    </div>
+</div>
 
-      function createBubble() {
-        const bubble = document.createElement('div');
-        bubble.className = 'bubble';
-        const size = Math.floor(Math.random() * 40 + 15); // 15px - 55px
-        bubble.style.width = size + 'px';
-        bubble.style.height = size + 'px';
-        bubble.style.left = Math.random() * 100 + '%';
-        bubble.style.animationDuration = Math.random() * 14 + 8 + 's'; // 8s - 22s
-        bubble.style.animationDelay = Math.random() * 5 + 's';
-        container.appendChild(bubble);
+<script>
+    // ---------- 攻略数据集 (每个都是一个独立的“接口”，拥有独立hash访问能力) ----------
+    const guidesData = [
+        { id: 0, title: "大师之剑 · 驱魔之刃", category: "主线", categoryKey: "main", shortDesc: "沉睡于科洛格森林的圣剑，需13颗心之力方可拔出。", detailHtml: "<h3>⚔️ 获取条件</h3><p>至少13颗红心（可通过神庙试炼兑换心之容器），前往【科洛格森林】迷雾森林。</p><h3>🔥 迷失森林走法</h3><p>跟随风向/火炬火星方向，按照“前、左、右、前”微调，观察雾气流动。抵达德库树长老，中央石台即插剑处。</p><h3>💡 小技巧</h3><p>生命不足可去哈特诺村雕像将精力容器换成心之容器，拿到剑后再换回。</p>" },
+        { id: 1, title: "四神兽·风之神兽瓦·梅德", category: "主线", categoryKey: "main", shortDesc: "利特村上空，破解发射台，获得英杰力巴尔技能。", detailHtml: "<h3>✈️ 攻略流程</h3><p>1. 前往利特村与长老对话。2. 完成「英杰力巴尔的诗谜」前置任务。3. 进入神兽内部，利用炸弹箭破坏五个终端保护罩。4. Boss战「风咒盖侬」，善用滑翔伞躲避激光，远程弓箭射眼。</p><h3>🎁 奖励</h3><p>英杰力巴尔的勇猛，获得上升气流技能，原地起飞。</p>" },
+        { id: 2, title: "四神兽·雷之神兽瓦·娜波力斯", category: "主线", categoryKey: "main", shortDesc: "格鲁德沙漠的骆驼，破解电击机关。", detailHtml: "<h3>⚡ 攻略精髓</h3><p>先完成「格鲁德小镇」主线，潜入伊盖队基地拿到雷鸣头盔。神兽内部：转动三个驼峰，导电开启机关。Boss战「雷咒盖侬」，用磁力抓取金属柱导电破盾，时停+双手剑输出。</p><p>最终获得英杰乌尔波扎的愤怒：蓄力雷电范围AOE。</p>" },
+        { id: 3, title: "全呀哈哈种子 · 收集指南", category: "收集", categoryKey: "collect", shortDesc: "900个克洛格果实位置分布与高效收集路线。", detailHtml: "<h3>🍃 核心机制</h3><p>呀哈哈种子用于扩充武器/弓箭/盾牌栏位。推荐开启「呀哈哈面具」DLC或对照互动地图。</p><h3>🏆 高效区域</h3><ul><li>海拉鲁平原: 石块拼图、树顶单叶</li><li>塔邦达边境: 风车气球、投石入圈</li><li>奥尔汀地区: 铁板拼图、追踪花朵</li></ul><p>凑齐441个即可完全升级栏位，全收集爱好者后续自由探索。</p>" },
+        { id: 4, title: "古代套装 · 获取与升级", category: "收集", categoryKey: "collect", shortDesc: "最强防御之一，对抗守护者利器。", detailHtml: "<h3>🛡️ 获取方式</h3><p>完成「阿卡莱古代研究所」任务，解锁购买古代兵装和古代套装。每个部件需古代核心、巨大古代核心、螺丝等。</p><h3>✨ 升级材料</h3><p>二星: 古代核心+齿轮；四星: 巨大核心+星之碎片。套装效果: 古代武器攻击力提升80%，防御高达84。</p><p>推荐刷守护者地点: 海拉鲁平原、迷宫神庙周围。</p>" },
+        { id: 5, title: "白银人马 · 无伤讨伐", category: "战斗", categoryKey: "combat", shortDesc: "最强小怪，稀有武器掉落。", detailHtml: "<h3>⚔️ 打法核心</h3><p>利用林克时间闪避，射脸硬直后骑背攻击（不消耗耐久）。武器推荐: 兽神大剑+三攻料理。人马位置: 塔邦达雪原、奥赛平原、拉聂尔山麓。</p><h3>🎯 速刷流</h3><p>野蛮套+速射弓，电箭打断攻击节奏。多练习盾反火焰爆炸，无伤不是梦！掉落兽神弓、 elemental箭。</p>" },
+        { id: 6, title: "刷龙角 · 致富秘笈", category: "战斗", categoryKey: "combat", shortDesc: "一夜暴富，最快赚钱路径。", detailHtml: "<h3>💎 三条远古龙</h3><p>奥赛平原（费罗龙）：清晨5点刷新于奥赛平原湖泊上空。射龙角掉落最多卢比，一个龙角300卢比。推荐用格鲁德弓/一心弓远程。</p><h3>🔥 篝火刷新法</h3><p>在刷新点放置篝火，每次射落龙角后休息到早上，再次刷新。10分钟速刷上万卢比。</p>" },
+        { id: 7, title: "剑之试炼 · 初阶/高阶/终阶", category: "支线", categoryKey: "side", shortDesc: "大师之剑真·觉醒，攻击力升至60。", detailHtml: "<h3>🏹 试炼攻略</h3><p>DLC内容，进入科洛格森林的德库树长老处。共三阶段，装备全没收，依靠环境道具。关键策略：利用火烧木箭、偷袭、箱子炸弹。高阶试炼有飞行守护者，建议盾反激光；终阶古代箭留给人马+白银怪。</p><p>通关后大师剑始终保持60攻+发金光，耐久大幅提升。</p>" },
+        { id: 8, title: "初始台地 · 新人必看", category: "主线", categoryKey: "main", shortDesc: "从复苏神庙到滑翔帆，四座神庙开启冒险。", detailHtml: "<h3>⛰️ 四神庙速通</h3><p>磁力神庙、炸弹神庙、时停神庙、冰冻神庙。顺序随意，学会技能后前往时间神殿顶端，获得滑翔帆。</p><h3>🎒 前期物资</h3><p>获取士兵弓、旅人盾，多采集辣椒防寒服（老人小屋可换）。离开台地后整个海拉鲁向你敞开！</p>" },
+        { id: 9, title: "摩托「零式」获取攻略", category: "支线", categoryKey: "side", shortDesc: "英杰之诗DLC最终奖励，无限驾驶。", detailHtml: "<h3>🏍️ 解锁流程</h3><p>完成DLC「英杰们的诗篇」全部任务，包含四神兽额外试炼和最终神庙。击败导师「大师剑真试炼」后获得「古代摩托车-零式」，随时随地召唤，消耗少量苹果为燃料。</p><p>跑图神物，飘逸过障碍还能甩尾！</p>" },
+        { id: 10, title: "全防具升级材料大全", category: "收集", categoryKey: "collect", shortDesc: "蛮族套、攀登套、橡胶套速查。", detailHtml: "<h3>📜 核心防具升级</h3><ul><li><strong>蛮族套</strong>：提升攻击力。材料: 人马肝脏、龙角、速速蘑菇。</li><li><strong>攀登套</strong>：攀爬速度提升。材料: 电蝙蝠眼珠、速速蜥蜴、耐火凤蝶。</li><li><strong>橡胶套</strong>：雷无效。黄色丘丘胶、蜥蜴尾巴。</li><li><strong>潜行套</strong>：夜间移速。潜行蘑菇、夜光石。</li></ul><p>大精灵之泉可升级,四星套装防御力质变。</p>" },
+        { id: 11, title: "神庙全收集·120座攻略Tips", category: "收集", categoryKey: "collect", shortDesc: "快速开启传送与奖励「旷野之勇者」服装。", detailHtml: "<h3>🗺️ 神庙雷达使用</h3><p>开启希卡感应器+，跑图注意信号强弱。隐藏神庙通常通过「神庙挑战」解锁，如「七英雄像」「剑之旋律」。</p><p>每个神庙奖励「试炼通过证」，集齐4个可提升精力或心心上限。全解锁后去遗忘神殿领取绿帽子勇者服。</p>" },
+        { id: 12, title: "克洛格森林·迷雾进入技巧", category: "支线", categoryKey: "side", shortDesc: "迷失森林正确路径，不再迷路。", detailHtml: "<h3>🧭 火把指路法</h3><p>起点平台点燃火把，观察火星飘向方向，跟着火星顺风走。中途经过两个灯台，视角保持上方树洞。第二个灯台附近右转，再左转直行。如果在雾中转太久会传送回起点，勿乱跑。最终到达德库树长老区域。</p><p>未拿到大师剑也可进入，但插剑需13心。</p>" },
+        { id: 13, title: "依盖队基地·潜行暗杀", category: "战斗", categoryKey: "combat", shortDesc: "获得雷光服，通往雷神兽必经之路。", detailHtml: "<h3>🥷 完美潜入</h3><p>使用香蕉引诱敌人背对，从背后秒杀。推荐静音套+三速药。如果被察觉可用雷神兽技能清理。最终Boss可卡柱子射眼。奖励“土遁之书”以及雷头盔。</p>" }
+    ];
 
-        // 动画结束后移除并重新创建，保持气泡不断
-        bubble.addEventListener('animationend', () => {
-          if (bubble && bubble.parentNode) {
-            bubble.remove();
-            createBubble();
-          }
+    // 分类映射
+    const categoryMap = {
+        "all": "全部",
+        "main": "主线任务",
+        "side": "支线冒险",
+        "collect": "收集向",
+        "combat": "战斗/赚钱"
+    };
+
+    let currentCategory = "all";
+    let currentSearch = "";
+
+    // DOM 元素
+    const cardsGrid = document.getElementById("cardsGrid");
+    const categoryContainer = document.getElementById("categoryFilter");
+    const searchInput = document.getElementById("searchInput");
+    const modal = document.getElementById("guideModal");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalBody = document.getElementById("modalBody");
+    const closeModalBtn = document.getElementById("closeModalBtn");
+
+    // 渲染分类按钮
+    function renderCategoryBtns() {
+        let btnsHtml = `<button class="cat-btn active" data-cat="all">🏰 全部</button>`;
+        for (let [key, label] of Object.entries(categoryMap)) {
+            if (key === "all") continue;
+            btnsHtml += `<button class="cat-btn" data-cat="${key}">${label}</button>`;
+        }
+        categoryContainer.innerHTML = btnsHtml;
+        // 绑定事件
+        document.querySelectorAll(".cat-btn").forEach(btn => {
+            btn.addEventListener("click", (e) => {
+                document.querySelectorAll(".cat-btn").forEach(b => b.classList.remove("active"));
+                btn.classList.add("active");
+                currentCategory = btn.getAttribute("data-cat");
+                renderCards();
+            });
         });
-      }
+    }
 
-      for (let i = 0; i < bubbleCount; i++) {
-        createBubble();
-      }
-    })();
-  </script>
+    // 过滤逻辑
+    function getFilteredGuides() {
+        return guidesData.filter(guide => {
+            // 分类匹配
+            if (currentCategory !== "all" && guide.categoryKey !== currentCategory) return false;
+            // 搜索匹配 (标题+简短描述)
+            if (currentSearch.trim() !== "") {
+                const searchLower = currentSearch.trim().toLowerCase();
+                const titleMatch = guide.title.toLowerCase().includes(searchLower);
+                const descMatch = guide.shortDesc.toLowerCase().includes(searchLower);
+                if (!titleMatch && !descMatch) return false;
+            }
+            return true;
+        });
+    }
+
+    // 渲染卡片
+    function renderCards() {
+        const filtered = getFilteredGuides();
+        if (filtered.length === 0) {
+            cardsGrid.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:3rem; background: #1b2822; border-radius: 2rem;"><i class="fas fa-skull-crossed"></i> 没有找到相关攻略，试试其他关键词吧！</div>`;
+            return;
+        }
+        let cardsHtml = "";
+        filtered.forEach(guide => {
+            const categoryLabel = categoryMap[guide.categoryKey] || guide.category;
+            cardsHtml += `
+                <div class="guide-card" data-id="${guide.id}">
+                    <div class="card-img">
+                        <i class="fas ${getIconByCategory(guide.categoryKey)}"></i>
+                    </div>
+                    <div class="card-content">
+                        <span class="card-category">${categoryLabel}</span>
+                        <h3>${escapeHtml(guide.title)}</h3>
+                        <p>${escapeHtml(guide.shortDesc)}</p>
+                        <div class="read-more">查看完整攻略 <i class="fas fa-arrow-right"></i></div>
+                    </div>
+                </div>
+            `;
+        });
+        cardsGrid.innerHTML = cardsHtml;
+        // 绑定卡片点击事件
+        document.querySelectorAll(".guide-card").forEach(card => {
+            card.addEventListener("click", (e) => {
+                const id = parseInt(card.getAttribute("data-id"));
+                openModalById(id);
+                // 更新URL hash
+                window.location.hash = `guide-${id}`;
+            });
+        });
+    }
+
+    // 辅助图标
+    function getIconByCategory(cat) {
+        switch(cat) {
+            case "main": return "fa-crown";
+            case "side": return "fa-feather-alt";
+            case "collect": return "fa-leaf";
+            case "combat": return "fa-fist-raised";
+            default: return "fa-shield-alt";
+        }
+    }
+
+    // 简单防XSS
+    function escapeHtml(str) {
+        return str.replace(/[&<>]/g, function(m) {
+            if(m === '&') return '&amp;';
+            if(m === '<') return '&lt;';
+            if(m === '>') return '&gt;';
+            return m;
+        }).replace(/[\uD800-\uDBFF][\uDC00-\uDFFF]/g, function(c) {
+            return c;
+        });
+    }
+
+    // 通过id打开模态框
+    function openModalById(guideId) {
+        const guide = guidesData.find(g => g.id === guideId);
+        if (!guide) return;
+        const categoryLabel = categoryMap[guide.categoryKey] || guide.category;
+        modalTitle.innerText = guide.title;
+        modalBody.innerHTML = `
+            <div class="badge-cat"><i class="fas fa-tag"></i> ${categoryLabel}</div>
+            ${guide.detailHtml}
+            <div style="margin-top: 1rem; font-size:0.8rem; border-top: 1px solid #4f6a55; padding-top: 1rem;"><i class="fas fa-link"></i> 接口直达 · 永恒记忆</div>
+        `;
+        modal.classList.add("active");
+        document.body.style.overflow = "hidden";
+    }
+
+    function closeModal() {
+        modal.classList.remove("active");
+        document.body.style.overflow = "";
+        // 清除hash如果当前hash是攻略hash且与关闭行为不冲突，但保留无强制
+        if (window.location.hash.startsWith("#guide-")) {
+            history.pushState("", document.title, window.location.pathname + window.location.search);
+        }
+    }
+
+    // 监听hashchange 实现每个接口都可直接访问
+    function handleHashChange() {
+        const hash = window.location.hash;
+        if (hash && hash.startsWith("#guide-")) {
+            const idStr = hash.substring(7); // 去掉 "#guide-"
+            const id = parseInt(idStr);
+            if (!isNaN(id) && guidesData.some(g => g.id === id)) {
+                openModalById(id);
+            } else {
+                // 无效hash 关闭模态框
+                if (modal.classList.contains("active")) closeModal();
+            }
+        } else {
+            if (modal.classList.contains("active")) closeModal();
+        }
+    }
+
+    // 搜索输入防抖
+    let debounceTimer;
+    searchInput.addEventListener("input", (e) => {
+        clearTimeout(debounceTimer);
+        debounceTimer = setTimeout(() => {
+            currentSearch = e.target.value;
+            renderCards();
+        }, 280);
+    });
+
+    // 模态关闭事件
+    closeModalBtn.addEventListener("click", closeModal);
+    modal.addEventListener("click", (e) => {
+        if (e.target === modal) closeModal();
+    });
+    document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && modal.classList.contains("active")) closeModal();
+    });
+
+    // 初始化页面,监听hash
+    function init() {
+        renderCategoryBtns();
+        renderCards();
+        window.addEventListener("hashchange", handleHashChange);
+        // 如果一开始就有正确的hash，打开对应攻略
+        if (window.location.hash.startsWith("#guide-")) {
+            handleHashChange();
+        }
+    }
+
+    init();
+</script>
 </body>
 </html>
